@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # --- Service Backend (FastAPI + Modèle ML) ---
+  backend:
+    # 1. Spécifier le nom du Dockerfile pour la construction
+    build: 
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: fastapi_ml_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    # Montez l'ensemble du projet pour le développement
+    volumes:
+      - .:/app
+    
+  # --- Service Frontend (Streamlit) ---
+  frontend:
+    # 2. Spécifier le nom du Dockerfile pour la construction
+    build: 
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: streamlit_app
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    # Le frontend dépend du backend
+    depends_on:
+      - backend
+    # Montez l'ensemble du projet pour le développement
+    volumes:
+      - .:/app

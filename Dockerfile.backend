@@ -1,0 +1,16 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Utiliser le fichier de dépendances spécifique au backend
+COPY requirements_backend.txt .
+RUN pip install --no-cache-dir -r requirements_backend.txt
+
+# Copier le code (y compris main.py et le dossier models)
+COPY . .
+
+# Si votre modèle est volumineux, vous devriez le charger dans main.py
+# et non le copier ici sans gestion des couches Docker.
+
+EXPOSE 8000
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -1,0 +1,14 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Utiliser le fichier de dépendances spécifique au frontend
+COPY requirements_frontend.txt .
+RUN pip install --no-cache-dir -r requirements_frontend.txt
+
+# Copier le code (app_gui.py)
+COPY . .
+
+EXPOSE 8501
+# Notez le nom de votre script : app_gui.py
+CMD ["streamlit", "run", "app_gui.py", "--server.port=8501", "--server.address=0.0.0.0"]
