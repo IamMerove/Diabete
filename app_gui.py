@@ -3,7 +3,7 @@ import requests
 
 # --- CONFIGURATION ---
 # L'URL où tourne  API FastAPI
-FASTAPI_URL = "https://diabete-1.onrender.com"
+FASTAPI_ENDPOINT = "https://diabete-1.onrender.com/predict"
 
 st.set_page_config(page_title="Diabète Predictor", layout="wide")
 
@@ -78,7 +78,7 @@ if st.button("Obtenir la Prédiction", type="primary"):
     
     # 2. Envoyer la requête POST à l'API
     try:
-        response = requests.post(FASTAPI_URL, json=payload)
+        response = requests.post(FASTAPI_ENDPOINT, json=payload, timeout=10)
         
         # 3. Gérer l'erreur 422 (Validation)
         if response.status_code == 422:
@@ -94,7 +94,7 @@ if st.button("Obtenir la Prédiction", type="primary"):
         
         # 5. Afficher le résultat
         st.subheader("Résultat de la Prédiction")
-        if prediction_result == "Positive":
+        if prediction_result == "Positif":
             st.error(f"Le modèle prédit : **{prediction_result}** pour le diabète. (Risque Élevé)")
         else:
             st.success(f"Le modèle prédit : **{prediction_result}** pour le diabète. (Risque Faible)")
