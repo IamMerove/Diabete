@@ -3,7 +3,7 @@ import requests
 
 # --- CONFIGURATION ---
 # L'URL où tourne  API FastAPI
-FASTAPI_URL = "http://backend:8000/predict"
+FASTAPI_URL = "https://diabete-1.onrender.com"
 
 st.set_page_config(page_title="Diabète Predictor", layout="wide")
 
