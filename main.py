@@ -117,3 +117,11 @@ def predict_diabete(data: PatientFeatures):
     result = "Positif" if prediction[0] == 1 else "Negatif"
     
     return {"prediction": result}
+
+import os
+import uvicorn
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))  # Render fournit un port dynamique
+    uvicorn.run("main:app", host="0.0.0.0", port=port)
+
